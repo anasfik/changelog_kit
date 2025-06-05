@@ -1,0 +1,22 @@
+name: changelog_kit_flutter
+description: "A new Flutter package project."
+version: 0.0.1
+# homepage:
+
+environment:
+  sdk: ^3.6.0
+  flutter: ">=1.17.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  changelog_kit_dart:
+    path: ../changelog_kit_dart
+  path_provider: ^2.1.5
+  flutter_markdown: ^0.7.7+1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+

@@ -1,0 +1,14 @@
+name: changelog_kit_dart
+description: ""
+version: 0.0.1
+# homepage: ""
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  equatable: ^2.0.7
+  http: ^1.4.0
+  package_info_plus: ^8.3.0
+  retry: ^3.1.2
+  tiny_storage: ^1.5.0
