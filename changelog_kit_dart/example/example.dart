@@ -1,15 +1,18 @@
-import 'package:changelog_kit_flutter/changelog_kit_flutter.dart';
+import 'package:changelog_kit_dart/changelog_kit_dart.dart';
 
-Future<void> main() async {
-  final changelogKit = ChangeLogKit(
-    endpoint: "https://api.mockaron.com/mock/r977y0y7q6/changelog/latest",
+Future<void> main(List<String> args) async {
+  if (args.length != 1) {
+    print('Usage: dart run example/example.dart https://your-host/latest');
+    return;
+  }
+  final changelogKit = ChangeLogKit(endpoint: args.single);
+  final subscription = changelogKit.changeLogStream.listen(
+    (changeLog) => print('${changeLog.version}: ${changeLog.content}'),
   );
-
-  changelogKit.startListening();
-
-  changelogKit.changeLogStream.listen(
-    (changeLog) {
-      print(changeLog);
-    },
-  );
+  try {
+    await changelogKit.startListening();
+  } finally {
+    await changelogKit.dispose();
+    await subscription.cancel();
+  }
 }

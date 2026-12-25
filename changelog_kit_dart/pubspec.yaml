@@ -1,7 +1,7 @@
 name: changelog_kit_dart
-description: ""
+description: "Fetch and deduplicate remote release notes for native Dart and Flutter apps."
 version: 0.0.1
-# homepage: ""
+repository: https://github.com/anasfik/changelog_kit
 
 environment:
   sdk: ^3.6.0
@@ -9,6 +9,9 @@ environment:
 dependencies:
   equatable: ^2.0.7
   http: ^1.4.0
-  package_info_plus: ^8.3.0
   retry: ^3.1.2
   tiny_storage: ^1.5.0
+
+dev_dependencies:
+  lints: ^5.0.0
+  test: ^1.25.0
